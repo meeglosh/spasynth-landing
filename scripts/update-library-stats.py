@@ -39,7 +39,7 @@ LOCAL = os.path.join(ROOT, 'scripts', 'library-stats.json')
 DEFAULT_CATALOG = os.path.expanduser('~/spastation/shared/catalog-releases.json')
 DEFAULT_VAULT = os.path.expanduser('~/spastation/shared/vault-stats.json')
 
-FACTORY_PRESETS_FALLBACK = 243   # 100 synth + 101 banks + 42 artist, 1.0.37; used when the synth repo is absent
+FACTORY_PRESETS_FALLBACK = 254   # 100 synth + 101 banks + 53 artist, 1.0.39; used when the synth repo is absent
 
 def factory_preset_count():
     lib = os.path.join(os.environ.get('SPASYNTH_REPO', os.path.expanduser('~/spasynth')), 'source', 'library')
