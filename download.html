@@ -88,6 +88,26 @@
       <p class="meta" style="margin-top:16px">Quit your music software before installing.</p>
     </section>
 
+    <section id="spaglitch">
+      <h3>Try SPAGlitch free</h3>
+      <p class="lede">Version <span data-release="spaglitch-version">1.0.7</span>. Our glitch instrument: nine banks and 479 glitch sounds, all inside the installer, so there is no library to download. Every feature is open for 14 days. SPAStation installs it too: sign in and open SPAGlitch. Like it? <a href="https://silverplatteraudio.com/products/spaglitch">Buy SPAGlitch</a> and activate your serial from the license badge.</p>
+      <div class="grid">
+        <div class="card" id="glitch-mac">
+          <h2>macOS</h2>
+          <p class="meta">macOS 13 or later · Apple silicon and Intel · AU, VST3, AAX, Standalone · <span data-release="spaglitch-mac-size">PENDING</span></p>
+          <a class="btn" data-release="spaglitch-mac-url" href="https://downloads.spasynth.com/installers/spaglitch/1.0.7/SPAGlitch-1.0.7-macOS.pkg">Download SPAGlitch for macOS</a>
+          <p class="hash">SHA-256 <span data-release="spaglitch-mac-sha">PENDING</span></p>
+        </div>
+        <div class="card" id="glitch-win">
+          <h2>Windows</h2>
+          <p class="meta">Windows 10 or later, 64-bit · VST3, Standalone · <span data-release="spaglitch-win-size">PENDING</span></p>
+          <a class="btn" data-release="spaglitch-win-url" href="https://downloads.spasynth.com/installers/spaglitch/1.0.7/SPAGlitch-1.0.7-Windows.exe">Download SPAGlitch for Windows</a>
+          <p class="hash">SHA-256 <span data-release="spaglitch-win-sha">PENDING</span></p>
+        </div>
+      </div>
+      <p class="meta" style="margin-top:16px">Quit your music software before installing. SPAGlitch flashes its background on every note; if you are sensitive to flashing light, switch on CALM MODE in its header.</p>
+    </section>
+
     <section>
       <h3>A note for Windows</h3>
       <p>Our installers are digitally signed by Kenzora Games, Inc. Windows SmartScreen may still show a blue "Windows protected your PC" message for a new installer. Check that the publisher reads Kenzora Games, Inc., then click "More info" and "Run anyway".</p>
@@ -98,7 +118,7 @@
 </div>
 <script>
   // Put the visitor's platform first in the installer row.
-  (function(){var w=/Windows/i.test(navigator.userAgent);if(w){var el=document.getElementById('win');el.parentNode.insertBefore(el,el.parentNode.firstChild);}})();
+  (function(){var w=/Windows/i.test(navigator.userAgent);if(w){['win','glitch-win'].forEach(function(id){var el=document.getElementById(id);if(el)el.parentNode.insertBefore(el,el.parentNode.firstChild);});}})();
 </script>
 </body>
 </html>
