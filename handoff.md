@@ -207,8 +207,11 @@ steady days, snapping back to daily on any change. Log:
 
 ## Demo tracks (the listening room)
 
-Seven tracks, in this order: SPA, Dark, Breath, The Onus is on You, City of
-Cones, Barnicle, Homebound. All are Ruger Seeds except Dark, which is add.remove and
+Seven tracks, in this order (2026-12-11): SPA, Coily with a bump (add.remove),
+Toxic Waste (Philharmonic), Dark, Breath, Barnicle, Homebound. The two new ones
+sit right after SPA at Mike's request, on both the site and Shopify. (The Onus
+is on You and City of Cones were removed 2026-11-08.)
+Older notes below: All are Ruger Seeds except Dark, which is add.remove and
 sits second at Mike's request (2026-09-17), and Breath, which is by Philharmonic
 (added 2026-10-28 from a 24-bit/48 kHz WAV master, converted with the command
 below) and sits third at Mike's request (2026-10-30, same order on Shopify).
@@ -262,9 +265,14 @@ Adding a track is a manual job with settled conventions:
 
 ## Video demos ("See it play", added 2026-10-27)
 
-Two screen recordings sit in their own section just before the listening
-room, Haunted Forest first and Sample Pool second (swapped at Mike's request
-2026-10-28), click to play with sound (one player at a time, shared with the audio
+**As of 2026-12-11: Sample Pool first, Haunted Forest second (Mike swapped them
+back), then "Montage", a 1:13 piece by add.remove** (`add-remove-montage.mp4`,
+re-encoded from his 1440x810 H.264 at native size, CRF 24, audio copied; poster
+from 0:28). Same order in Shopify's "See it play", which matches videos by alt
+text ("Sample Pool" / "Montage" / anything else = Haunted Forest). The Shopify
+gallery itself still lists Haunted Forest before Sample Pool.
+Earlier notes: three screen recordings sit in their own section just before the listening
+room, click to play with sound (one player at a time, shared with the audio
 tracks in `js/page.js`):
 
 - **Sample Pool: a new laugh on every note** (preset SFX Crowd Laughter). All

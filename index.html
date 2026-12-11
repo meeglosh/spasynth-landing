@@ -70,9 +70,11 @@
       "name": "100% SPASynth demo tracks",
       "description": "Original tracks made entirely with SPASynth. No other instruments or effects were used.",
       "url": "https://spasynth.com/#listening",
-      "numTracks": 5,
+      "numTracks": 7,
       "track": [
         {"@type": "MusicRecording", "name": "SPA", "byArtist": {"@type": "MusicGroup", "name": "Ruger Seeds"}, "duration": "PT1M1S", "url": "https://spasynth.com/assets/audio/spa-1.2.mp3"},
+        {"@type": "MusicRecording", "name": "Coily with a bump", "byArtist": {"@type": "MusicGroup", "name": "add.remove"}, "duration": "PT32S", "url": "https://spasynth.com/assets/audio/coily-with-a-bump-v2.mp3"},
+        {"@type": "MusicRecording", "name": "Toxic Waste", "byArtist": {"@type": "MusicGroup", "name": "Philharmonic"}, "duration": "PT57S", "url": "https://spasynth.com/assets/audio/toxic-waste.mp3"},
         {"@type": "MusicRecording", "name": "Dark", "byArtist": {"@type": "MusicGroup", "name": "add.remove"}, "duration": "PT38S", "url": "https://spasynth.com/assets/audio/dark.mp3"},
         {"@type": "MusicRecording", "name": "Breath", "byArtist": {"@type": "MusicGroup", "name": "Philharmonic"}, "duration": "PT2M55S", "url": "https://spasynth.com/assets/audio/breath.mp3"},
         {"@type": "MusicRecording", "name": "Barnicle", "byArtist": {"@type": "MusicGroup", "name": "Ruger Seeds"}, "duration": "PT1M10S", "url": "https://spasynth.com/assets/audio/barnicle-v1.1.mp3"},
@@ -256,8 +258,18 @@
 
   <!-- WATCH -->
   <section class="watch section-gutter" id="watch" aria-labelledby="watch-title" data-sc-act="flow">
-    <div class="watch-heading"><p class="eyebrow">See it play</p><h2 id="watch-title">Watch a preset<br> come alive.</h2><p class="watch-note">Screen recordings of SPASynth playing two presets. Turn your sound on.</p></div>
+    <div class="watch-heading"><p class="eyebrow">See it play</p><h2 id="watch-title">Watch a preset<br> come alive.</h2><p class="watch-note">Screen recordings of SPASynth at work: two presets up close, then a short piece by add.remove. Turn your sound on.</p></div>
     <div class="video-demos">
+      <figure class="video-demo">
+        <figcaption class="video-meta">
+          <span class="track-category">Feature demo · Sample Pool</span>
+          <h3>Sample Pool: a new laugh on every note</h3>
+          <p class="video-preset">Preset: SFX Crowd Laughter</p>
+          <p>All three oscillators are in Sample Pool mode, holding 13 comedy-club laughter takes between them. Set to Random, each note picks its own take, so hitting the same key again and again sounds like a live crowd, not a looped sample.</p>
+          <p class="video-watch-for">Watch for the counter above each waveform (2/4, 3/4) changing as every note picks a new take.</p>
+        </figcaption>
+        <video controls preload="none" playsinline width="1920" height="1080" poster="assets/videos/sample-pool-crowd-laughter-poster.jpg" aria-label="Sample Pool demo: the SFX Crowd Laughter preset picking a different laughter take on every note"><source src="assets/videos/sample-pool-crowd-laughter.mp4" type="video/mp4"></video>
+      </figure>
       <figure class="video-demo">
         <figcaption class="video-meta">
           <span class="track-category">Preset demo · Soundscape</span>
@@ -269,20 +281,19 @@
       </figure>
       <figure class="video-demo">
         <figcaption class="video-meta">
-          <span class="track-category">Feature demo · Sample Pool</span>
-          <h3>Sample Pool: a new laugh on every note</h3>
-          <p class="video-preset">Preset: SFX Crowd Laughter</p>
-          <p>All three oscillators are in Sample Pool mode, holding 13 comedy-club laughter takes between them. Set to Random, each note picks its own take, so hitting the same key again and again sounds like a live crowd, not a looped sample.</p>
-          <p class="video-watch-for">Watch for the counter above each waveform (2/4, 3/4) changing as every note picks a new take.</p>
+          <span class="track-category">Made with SPASynth · add.remove</span>
+          <h3>Montage</h3>
+          <p class="video-preset">By add.remove</p>
+          <p>A short piece cutting between the SPASynth instances that play each part.</p>
         </figcaption>
-        <video controls preload="none" playsinline width="1920" height="1080" poster="assets/videos/sample-pool-crowd-laughter-poster.jpg" aria-label="Sample Pool demo: the SFX Crowd Laughter preset picking a different laughter take on every note"><source src="assets/videos/sample-pool-crowd-laughter.mp4" type="video/mp4"></video>
+        <video controls preload="none" playsinline width="1440" height="810" poster="assets/videos/add-remove-montage-poster.jpg" aria-label="Montage by add.remove: a short piece cutting between the SPASynth instances that play each part"><source src="assets/videos/add-remove-montage.mp4" type="video/mp4"></video>
       </figure>
     </div>
   </section>
 
   <!-- LISTENING -->
   <section class="listening section-gutter" id="listening" aria-labelledby="listening-title" data-sc-act="flow">
-    <div class="listening-title"><p class="eyebrow">Hear it</p><h2 id="listening-title">A little room<br> for listening.</h2><p class="listening-note"><strong>100% SPASynth.</strong> <span data-track-count>Five</span> <span data-track-noun>tracks</span> made entirely with SPASynth. No other instruments or effects were used.</p></div>
+    <div class="listening-title"><p class="eyebrow">Hear it</p><h2 id="listening-title">A little room<br> for listening.</h2><p class="listening-note"><strong>100% SPASynth.</strong> <span data-track-count>Seven</span> <span data-track-noun>tracks</span> made entirely with SPASynth. No other instruments or effects were used.</p></div>
     <div class="playlist" data-playlist>
       <div class="playlist-deck" data-playlist-deck hidden>
         <audio preload="none"></audio>
@@ -296,6 +307,8 @@
       </div>
       <ol class="audio-tracks">
         <li class="audio-track"><a class="track-play" href="assets/audio/spa-1.2.mp3" aria-label="Play SPA by Ruger Seeds, made entirely with SPASynth"></a><div class="track-meta"><h3>SPA</h3><p class="track-artist">Ruger Seeds</p></div><span class="track-time">1:01</span></li>
+        <li class="audio-track"><a class="track-play" href="assets/audio/coily-with-a-bump-v2.mp3" aria-label="Play Coily with a bump by add.remove, made entirely with SPASynth"></a><div class="track-meta"><h3>Coily with a bump</h3><p class="track-artist">add.remove</p></div><span class="track-time">0:32</span></li>
+        <li class="audio-track"><a class="track-play" href="assets/audio/toxic-waste.mp3" aria-label="Play Toxic Waste by Philharmonic, made entirely with SPASynth"></a><div class="track-meta"><h3>Toxic Waste</h3><p class="track-artist">Philharmonic</p></div><span class="track-time">0:57</span></li>
         <li class="audio-track"><a class="track-play" href="assets/audio/dark.mp3" aria-label="Play Dark by add.remove, made entirely with SPASynth"></a><div class="track-meta"><h3>Dark</h3><p class="track-artist">add.remove</p></div><span class="track-time">0:38</span></li>
         <li class="audio-track"><a class="track-play" href="assets/audio/breath.mp3" aria-label="Play Breath by Philharmonic, made entirely with SPASynth"></a><div class="track-meta"><h3>Breath</h3><p class="track-artist">Philharmonic</p></div><span class="track-time">2:55</span></li>
         <li class="audio-track"><a class="track-play" href="assets/audio/barnicle-v1.1.mp3" aria-label="Play Barnicle by Ruger Seeds, made entirely with SPASynth"></a><div class="track-meta"><h3>Barnicle</h3><p class="track-artist">Ruger Seeds</p></div><span class="track-time">1:10</span></li>
