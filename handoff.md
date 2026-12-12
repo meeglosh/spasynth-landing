@@ -266,10 +266,12 @@ Adding a track is a manual job with settled conventions:
 ## Video demos ("See it play", added 2026-10-27)
 
 **As of 2026-12-11: Sample Pool first, Haunted Forest second (Mike swapped them
-back), then "Montage", a 1:13 piece by add.remove** (`add-remove-montage.mp4`,
-re-encoded from his 1440x810 H.264 at native size, CRF 24, audio copied; poster
-from 0:28). Same order in Shopify's "See it play", which matches videos by alt
-text ("Sample Pool" / "Montage" / anything else = Haunted Forest). The Shopify
+back), then "Little ditty", a 1:13 piece by add.remove** (`add-remove-little-ditty.mp4`,
+his 1828x1060 H.264 remuxed with faststart, not re-encoded; poster from 0:30;
+inline aspect-ratio because it is not 16:9). It replaced a "Montage" cut of the
+same piece (identical audio) on 2026-12-12. Same order in Shopify's "See it
+play", which matches videos by alt text ("Sample Pool" / "Little ditty" /
+anything else = Haunted Forest). The Shopify
 gallery itself still lists Haunted Forest before Sample Pool.
 Earlier notes: three screen recordings sit in their own section just before the listening
 room, click to play with sound (one player at a time, shared with the audio
