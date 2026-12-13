@@ -4,59 +4,102 @@ Current-state snapshot for picking the work back up. `PROGRESS.md` is the long
 chronological log (DNS history, design decisions, every past session); this file
 is just what is true right now and what to do next.
 
+**Refreshed 2026-12-13 at the top only.** The sections below "2026-12-11/12
+session" were last fully reviewed on 2026-11-01, so some of their open items
+are out of date (notes inline where known). Trust `git log` over them.
+
 - Repo `github.com/meeglosh/spasynth-landing`, branch `main`, local
   `~/spasynth-landing`. Static one-page site, no build step, GitHub Pages behind
-  Cloudflare at **spasynth.com**.
-- As of 2026-11-01 `main` is clean and fully pushed (latest work: bundle copy
-  `d06a4a2` plus this handoff update) and `download-page` has `main` merged in;
-  the live site matches `main`.
-- **One other live branch: `download-page`**, the launch-day download page. It is
-  deliberately NOT merged; see "Launch-day download page" below. It is pushed to
-  GitHub as a backup (GitHub Pages builds only `main`, so that deploys nothing).
-  `case-study-redesign` and `experiment/fullscreen-hero-bg` are old, fully merged
-  into `main`, and can be ignored.
-- Source masters and unused images stay out of git via `.gitignore`
-  (`assets/videos/*.mov`, `assets/audio/*.wav`, the product-shot PNG, and two
-  images Mike dropped in that the page doesn't use: `SPASynth-Rainforest.png`,
-  `studio2.jpg`). Anything committed under `assets/` is publicly served, so keep
-  masters out. `assets/scene/studio.jpg` is still in the repo but no longer used
-  since the product shot replaced it (2026-10-27).
-- The Vault refill is visibly progressing: bonus recordings went
-  7,632 -> 25 -> 98 -> 199 -> 509 -> 733 -> 826 (published 2026-10-23,
-  still unchanged at the 2026-11-01 poll). Expect this
-  number to keep climbing toward roughly 2,000; the job publishes each move on
-  its own.
+  Cloudflare at **spasynth.com**. As of 2026-12-13 `main` is clean and pushed,
+  and the live site matches it.
+- **SPASynth went on sale 2026-11-08** (commit "Go on sale: Buy now links to the
+  SPASynth product page"). The Shopify product is Active, the edition button is
+  "Buy now", and the bundle copy no longer says "once it's released". The site
+  is at **v1.0.40** (2026-11-15; the 1.0.40 installers went up 2026-11-27).
+  Factory presets are **254** (the Philharmonic artist bank came with 1.0.39).
+- **`download.html` is merged and live** at spasynth.com/download (2026-11-09):
+  "Try SPASynth free" via SPAStation, with the direct installers as a fallback.
+  The newsletter box was removed. A SPAGlitch section was added there and then
+  removed on 2026-12-06, because spasynth.com is SPASynth only.
+  `download-page` and `spaglitch-download` are fully merged into `main` and
+  can be ignored, as can `case-study-redesign` and `experiment/fullscreen-hero-bg`.
+- Source masters and unused images stay out of git via `.gitignore`. Anything
+  committed under `assets/` is publicly served, so keep masters out.
+- **Never leave uncommitted edits or unpushed commits in this repo.** The Vault
+  auto-refresh and prepare-release jobs (and `publish-release.sh`) skip or abort
+  while the repo is dirty or ahead of origin.
+- The Vault bonus count is at 829 (auto-refresh, 2026-11-13).
 
-## 2026-10-30/31 session (start here)
+## 2026-12-11/12 session (start here)
 
-Done and live:
-- **Breath moved to third** in the playlist (site list + JSON-LD, and the
-  Shopify `spasynth_listen` section).
-- **Search engines:** Google Search Console and Bing Webmaster Tools both set up
-  for `https://spasynth.com/` (URL-prefix property on meeglosh@gmail.com, Bing
-  added manually, not imported from Google). Verified by
-  `google1d358ba6505841b2.html` and `BingSiteAuth.xml` in the repo root:
-  **never delete either.** `sitemap.xml` submitted to both. Google showed
-  "Couldn't fetch" right after submitting though Googlebot gets a 200: recheck
-  it (Search Console -> Sitemaps).
-- **v1.0.37 auto-published** at 2026-10-31 03:51 UTC by prepare-release.py (pre-launch
-  path, as designed), even though 1.0.37 is only cut for macOS and not uploaded
-  anywhere.
-- **Factory presets 370 -> 243** (1.0.37 retired the per-pack Keys/Texture/Pulse
-  presets for fixed banks). `update-library-stats.py` now counts SynthBank.cpp
-  (100) + FactoryBanks.cpp (101) + artist `.spasynth` files (42) from
-  `~/spasynth`. Shopify template updated too (intro line and the Presets row of
-  the specs table).
-- **Everything Bundle card** button is "Buy now", linking to
-  `https://silverplatteraudio.com/collections/bundles/products/everything-bundle`.
-  The bundle is on sale now; only SPASynth is "Coming soon". Because SPASynth is
-  not out, the bundle card and two FAQs say it includes SPASynth "once it's
-  released" (remove at launch, see Open items 2).
-- Launch decisions recorded in Open items 9.
+All of this is done and live. It spans this repo and the Shopify theme. **The
+Shopify work is not in git anywhere**, so this note is its only record.
 
-Next up (see Open items 11 for detail): the "No AAX in v1" specs note is now
-wrong; re-render for the new Tape colour; check the Shopify product
-description for a leftover 370.
+**spasynth.com** (commits `0861f9f`, `26e5e30`):
+- Two new demo tracks right after SPA: "Coily with a bump" by add.remove
+  (`coily-with-a-bump-v2.mp3`, his 320 kbps MP3 copied as-is) and "Toxic Waste"
+  by Philharmonic (`toxic-waste.mp3`, encoded from his WAV). Seven tracks; the
+  JSON-LD playlist is updated.
+- Watch section: Sample Pool first, Haunted Forest second, then "Little ditty"
+  by add.remove. See "Video demos".
+
+**Shopify SPASynth product page** (`templates/product.spasynth.json`):
+- The same two tracks were added to the `spasynth_listen` playlist (MP3s
+  uploaded to Content -> Files), and it now reads "Seven".
+- "Little ditty" was uploaded as product media, with alt text starting "Little
+  ditty by add.remove" and its poster as the cover. The `spasynth_watch` liquid
+  orders videos by alt text: "Sample Pool" first, then anything else (Haunted
+  Forest), then "Little ditty". It skips any alt containing "Montage".
+- **Pending, Mike's call:** the old Montage video (media id 47508467351831) is
+  still in the product gallery, though hidden from "See it play". Deleting it is
+  permanent, so Claude asked rather than deleting it. Mike hasn't answered yet.
+  The product gallery also still lists Haunted Forest before Sample Pool.
+
+**Shopify homepage** (`templates/index.json` and the new section
+`sections/software-showcase.liquid`, live theme #170150887703):
+- **"Our software" showcase**, a BoomLibrary-style band. It sits right after the
+  "View all libraries" button (rich-text section `1646365066a7102e4e`) under the
+  two library sliders. It's a dark band (#0b0b0c) of product cards. Each card
+  shows the product's featured image (all are 4:5 title cards), a small-caps
+  subtitle and a white button labelled with the product name. Below the cards,
+  a "View all software" button links to `/collections/software`.
+- Cards, in order: SPASynth (Hybrid synth plugin), SPAGlitch (Glitch instrument
+  plugin), SPAGate (Multiband noise gate plugin), Signal Desk Pro (Reference
+  player for iPhone), SPAStream (Cross-track granular plugin). Each card is a
+  "product" block, with a product picker and the subtitle text. The tagline and
+  button-label settings exist but are blank **on purpose**. Mike's rulings:
+  - No taglines ("Your sound library is the synth." etc. were removed).
+  - No "Discover" in the buttons.
+  - SPAStation is not in the carousel (added, then removed at Mike's request).
+- **Mike's rule: buttons must never wrap to two lines or grow tall.** The card
+  buttons are `nowrap`, and their font size is `min(base - 2px, 7cqi)`,
+  scaling with the card width (the card body is a size container). Tested at
+  card widths of 160-400 px: 44-55 px tall, never wrapped.
+- Layout: desktop puts every card in one row (columns = number of blocks, max
+  5). Below 990 px it becomes a horizontal swipe row: about 42% card width on
+  tablet, 78% on phones. That way no card is left alone on a row (Mike asked for
+  this 2026-12-12). Only checked by emulation; it hasn't been seen on a real
+  tablet.
+- The first slider's title was changed to "Featured sound libraries" (Mike found
+  "Hottest Sound effect Libraries" cringe). The second slider, "Our Newest
+  Signature Sound effects packs", is unchanged; "New releases" was suggested
+  but not yet approved.
+- **Slideshow hero arrows** (`sections/slideshow.liquid`): prev/next were below
+  the fold on very wide screens. They are now clamped to the visible viewport
+  with `min(100% - 20px, 100svh - var(--hero-top) - 64px)`, and a small script
+  sets `--hero-top`.
+
+**Shopify gotchas from this session:**
+- Mike: "our pages are built in custom templates, not the default page
+  builder". Edit the template JSON and section files with the CLI, not the
+  theme editor.
+- Template JSON files start with a `/* ... */` comment. To parse one, start
+  from the first `{`.
+- **Before every push, re-pull the live file and `cmp` it with your last
+  version.** That way edits made in the admin are never overwritten.
+- The store won't load in an iframe, and the Chrome window is maximized and
+  won't resize. To check responsive layouts, apply the media-query rules
+  inline at a set container width.
 
 ## 2026-10-30: new 3D renders and interface shots (v1.0.36)
 
@@ -296,7 +339,7 @@ after the five images. Shopify's gallery shows no captions, so alt text is the
 only label there. Mike was offered a visible "Watch it play" block in the
 product description and has not asked for it; don't add it unprompted.
 
-## The SPASynth Shopify listing (draft)
+## The SPASynth Shopify listing (Active since the 2026-11-08 launch; notes below are partly pre-launch)
 
 SPASynth **does** have a Shopify product now, as a **Draft**:
 `https://admin.shopify.com/store/silverplatter-audio/products/10425859899671`
@@ -438,7 +481,7 @@ on purpose. Both scripts now stand down when the repo is ahead of origin. If a
 job logs `SKIP: N unpushed commit(s)`, something is waiting for a human; look
 before you clear it.
 
-## Launch-day download page (branch `download-page`)
+## Launch-day download page (merged and live since 2026-11-09; kept for history)
 
 `download.html` (served as spasynth.com/download) holds the macOS and Windows
 installer links, file sizes and SHA-256 hashes, install steps, a SmartScreen note
@@ -482,9 +525,14 @@ download buttons.
 
 ## Open items
 
+(Last fully reviewed 2026-11-01. Since then: item 2 is done; 7d, JSON-LD
+`offers`, is still not added; the post-launch release process in "Shipping a new
+SPASynth version" was never written down. The newest open items are in the
+2026-12-11/12 section at the top.)
+
 1. **Ask Mike:** does the existing "Will I get updates?" FAQ satisfy his older
    request for "a FAQ answer confirming updates are free"? Never answered.
-2. **Shopify link.** The SPASynth edition button is still an `href="#"`
+2. **DONE 2026-11-08** (Buy now link, "once it's released" removed). Original note: **Shopify link.** The SPASynth edition button is still an `href="#"`
    placeholder labelled "Coming soon"; at launch swap in the product URL and
    relabel it "Buy now" like the bundle button (Mike confirmed 2026-10-30).
    Same launch pass: drop "once it's released" from the four places that say
